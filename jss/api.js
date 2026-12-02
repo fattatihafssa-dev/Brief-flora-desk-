@@ -9,16 +9,14 @@ export  async function getPlants () {
         throw new Error ("something went wrong");
        }
 
-       const data = await response.json()
+       const data = await response.json();
+
+       return data; 
   
 }   catch (error) {
-    console.log("something went wrong")
+    console.error(error);
+    throw error;
+}
+}
 
      
-
-}
-
-    
-
-
-}

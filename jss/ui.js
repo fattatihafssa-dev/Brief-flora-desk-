@@ -1,3 +1,5 @@
+import { reduceRight } from "lodash";
+
 const grid = document.getElementById("plants-container");
 const emptyInventory = document.getElementById("empty-inventory");
 const noResults = document.getElementById("no-results");
@@ -58,18 +60,25 @@ export function displayPlants( plants , append = false , isSearching = false) {
     }
 
    if(plants.length === 0 ) {
-    emptyInventory.classList.remove("hidden");
-     return;
+
+     if(isSearching) {
+        noResults.classList.remove("hidden");
+        emptyInventory.classList.add("hidden");
+     } else {
+        emptyInventory.classList.remove("hidden");
+        noResults.classList.add("hidden");
+
+     }
+
+        return;
     }
+
+
+     
     emptyInventory.classList.add("hidden");
+    noResults.classList.add("hidden");
 
 
-
-                
-
-
-
-    
     plants.forEach(plante => {
         const card = document.createElement("article");
 
@@ -92,11 +101,11 @@ export function displayPlants( plants , append = false , isSearching = false) {
                 image.className = "h-24 w-24 object-contain";
                 image.loading = "lazy";
 
-            imageContainer.append(image);
-
                 image.onerror = () => {
                     image.alt ="Image indisponible";
                 };
+
+                  imageContainer.append(image , number);
                 
                const plantName = document.creatElement("h3");
 
@@ -105,8 +114,8 @@ export function displayPlants( plants , append = false , isSearching = false) {
                plantName.className = "text-lg font-bold text-ink";
 
 
-               const scientifiqueName = document.craetElement("p");
-               scientifiqueName.textContent = plante.scientificName;
+               const scientificName = document.craetElement("p");
+               scientificName.textContent = plante.scientificName;
                scientificName.className = "text-sm text-muted italic";
 
 
@@ -129,7 +138,7 @@ export function displayPlants( plants , append = false , isSearching = false) {
                 quantity.className = "text-sm font-bold";
 
                 const price = document.createElement("p");
-                price.textContent = `Price:${plante.price}DH`
+                price.textContent = `Prix:${plante.price}DH`
                 price.className = "text-sm font-bold";
 
                 if(plante.quantity <= 5) {
@@ -143,13 +152,14 @@ export function displayPlants( plants , append = false , isSearching = false) {
                 card.append(
                   imageContainer,
                   plantName,
-                  scientifiqueName,
+                  scientificName,
                   catégorie,
                   exposition,
                   watering,
                   quantity,
                   price
                );
+
                grid.append(card);
             });
         }
@@ -170,11 +180,7 @@ export function displayPlants( plants , append = false , isSearching = false) {
      return filteredPlants;
 }
 
-            
-
-                
-
-            export function filterByCategory(plants, selectedCategory) {
+             export function filterByCategory(plants, selectedCategory) {
 
                 if (selectedCategory === "Tous") {
       
@@ -198,6 +204,8 @@ export function displayPlants( plants , append = false , isSearching = false) {
                     if(sortValue === "name" ) {
                         sortedPlants.sort((a,b) => a.name.localCompare(b.name));
                     }
+
+                    if(sortValue === "name"
 
                     if(sortValue === "quantity") {
                         sortedPlants.sort((a,b) => a.quantity - b.quantity);
