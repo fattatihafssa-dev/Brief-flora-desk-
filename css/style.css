@@ -1,0 +1,764 @@
+
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f5f8f3;
+    color: #263b2b;
+    line-height: 1.6;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section {
+    padding: 75px 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   2. HEADER AND NAVIGATION
+======================================== */
+
+.header {
+    background-color: #ffffff;
+    padding: 18px 0;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 25px;
+    font-weight: 800;
+    color: #27633b;
+}
+
+.logo-icon {
+    font-size: 30px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-link {
+    color: #657568;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #287844;
+}
+
+
+/* ========================================
+   3. BUTTONS
+======================================== */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background-color: #287844;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #1d6034;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: #e6eee5;
+    color: #315b3b;
+}
+
+.btn-secondary:hover {
+    background-color: #d4e3d2;
+}
+
+
+/* ========================================
+   4. HERO SECTION
+======================================== */
+
+.hero {
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(
+        120deg,
+        #e2f0df,
+        #f5f8ed
+    );
+    padding: 80px 0;
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+}
+
+.hero-text {
+    max-width: 700px;
+}
+
+.hero-subtitle {
+    color: #39814c;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.2;
+    color: #214b30;
+    margin-bottom: 20px;
+}
+
+.hero-text > p:not(.hero-subtitle) {
+    color: #637467;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+
+/* ========================================
+   5. SECTION HEADINGS
+======================================== */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.section-subtitle {
+    color: #39814c;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+}
+
+.section-heading h2 {
+    color: #244b30;
+    font-size: 32px;
+}
+
+
+/* ========================================
+   6. DASHBOARD / KPI CARDS
+======================================== */
+
+.dashboard {
+    background-color: #ffffff;
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.kpi-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 28px;
+    background-color: #f5f9f3;
+    border: 1px solid #e4eddf;
+    border-radius: 14px;
+    transition: 0.3s;
+}
+
+.kpi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(36, 75, 48, 0.08);
+}
+
+.kpi-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e2f0df;
+    border-radius: 14px;
+    font-size: 30px;
+}
+
+.kpi-label {
+    color: #718073;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.kpi-card h3 {
+    color: #28653b;
+    font-size: 28px;
+}
+
+
+/* ========================================
+   7. WEATHER SECTION
+======================================== */
+
+.weather-section {
+    background-color: #f0f5ed;
+}
+
+.weather-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #e2eadf;
+    box-shadow: 0 5px 18px rgba(36, 75, 48, 0.05);
+}
+
+.weather-search {
+    margin-bottom: 30px;
+}
+
+.weather-search label,
+.inventory-controls label,
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #365b3d;
+    font-weight: 700;
+}
+
+.weather-search-controls {
+    display: flex;
+    gap: 12px;
+}
+
+.weather-search-controls input {
+    flex: 1;
+}
+
+.weather-content {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.weather-main {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 25px;
+    background-color: #edf6e9;
+    border-radius: 14px;
+}
+
+.weather-icon {
+    font-size: 65px;
+}
+
+.weather-main h3 {
+    font-size: 24px;
+    color: #285d37;
+}
+
+.weather-main p {
+    color: #657568;
+}
+
+.temperature {
+    font-size: 32px;
+    font-weight: 800;
+    color: #287844 !important;
+    margin-top: 8px;
+}
+
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.weather-detail {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background-color: #f7f9f5;
+    border-radius: 12px;
+}
+
+.weather-detail > span {
+    font-size: 30px;
+}
+
+.weather-detail p {
+    color: #718073;
+    font-size: 14px;
+}
+
+.weather-detail strong {
+    color: #285d37;
+    font-size: 18px;
+}
+
+.weather-advice {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 20px;
+    background-color: #e9f4e4;
+    border-left: 4px solid #39814c;
+    border-radius: 10px;
+}
+
+.weather-advice > span {
+    font-size: 28px;
+}
+
+.weather-advice h3 {
+    color: #285d37;
+    margin-bottom: 5px;
+}
+
+.weather-advice p {
+    color: #647467;
+}
+
+
+/* ========================================
+   8. INVENTORY SECTION
+======================================== */
+
+.inventory-section {
+    background-color: #ffffff;
+}
+
+.inventory-controls {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d8e2d5;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #304735;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus,
+select:focus {
+    border-color: #39814c;
+    box-shadow: 0 0 0 3px rgba(57, 129, 76, 0.12);
+}
+
+
+/* ========================================
+   9. PLANT GRID AND PLANT CARDS
+======================================== */
+
+.plants-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.plante-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    padding: 18px;
+    background-color: #ffffff;
+    border: 1px solid #e4ecdf;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(36, 75, 48, 0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.plante-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 22px rgba(36, 75, 48, 0.12);
+}
+
+.plante-card > div {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 160px;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: #edf5e9;
+}
+
+.plante-card img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+}
+
+.plante-card > div span {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 9px;
+    background-color: white;
+    border-radius: 6px;
+    color: #52715a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.plante-card h3 {
+    color: #285d37;
+    font-size: 19px;
+}
+
+.plante-card p {
+    color: #657568;
+    font-size: 14px;
+}
+
+.plante-card p:nth-of-type(1) {
+    color: #39814c;
+    font-weight: 700;
+}
+
+.plante-card p:last-child {
+    font-weight: 800;
+    color: #285d37;
+}
+
+
+/* ========================================
+   10. INVENTORY MESSAGES
+======================================== */
+
+.inventory-message {
+    padding: 12px 15px;
+    background-color: #edf6e9;
+    color: #28653b;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.loading-message {
+    padding: 15px;
+    color: #52715a;
+    text-align: center;
+}
+
+.error-message {
+    padding: 12px 15px;
+    background-color: #fff0ee;
+    color: #c0392b;
+    border-radius: 8px;
+    margin: 12px 0;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 55px 20px;
+    background-color: #f7faf5;
+    border: 1px dashed #cbdcc5;
+    border-radius: 14px;
+    margin-top: 25px;
+}
+
+.empty-state span {
+    font-size: 45px;
+}
+
+.empty-state h3 {
+    color: #315d3b;
+    margin: 12px 0 5px;
+}
+
+.empty-state p {
+    color: #718073;
+}
+
+
+/* ========================================
+   11. PLANT FORM
+======================================== */
+
+.plant-form-section {
+    background-color: #f0f5ed;
+}
+
+.plant-form-section form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    padding: 30px;
+    background-color: white;
+    border: 1px solid #e2eadf;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(36, 75, 48, 0.05);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group small {
+    margin-top: 6px;
+    color: #839084;
+    font-size: 12px;
+}
+
+#form-message {
+    grid-column: 1 / -1;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+
+/* ========================================
+   12. CRITICAL STOCK WARNING
+======================================== */
+
+.plante-card .text-red-600 {
+    color: #c0392b;
+    background-color: #fff0ee;
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-weight: 800;
+}
+
+
+/* ========================================
+   13. FOOTER
+======================================== */
+
+.footer {
+    background-color: #214b30;
+    color: #e7f0e4;
+    padding: 35px 0;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+.footer-logo {
+    color: white;
+}
+
+.footer-content > p {
+    color: #d0dfcf;
+}
+
+.copyright {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+
+/* ========================================
+   14. ACCESSIBILITY AND INTERACTIONS
+======================================== */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #8bbd83;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   15. RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 900px) {
+
+    .plants-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .inventory-controls {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .search-control {
+        grid-column: 1 / -1;
+    }
+
+    .kpi-grid {
+        gap: 15px;
+    }
+
+    .kpi-card {
+        padding: 18px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .section {
+        padding: 50px 0;
+    }
+
+    .header-container {
+        flex-direction: column;
+    }
+
+    .navigation {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 60px 0;
+        min-height: auto;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .section-heading h2 {
+        font-size: 26px;
+    }
+
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .inventory-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .search-control {
+        grid-column: auto;
+    }
+
+    .plants-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .weather-search-controls {
+        flex-direction: column;
+    }
+
+    .weather-details {
+        grid-template-columns: 1fr;
+    }
+
+    .weather-main {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .plant-form-section form {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+}
