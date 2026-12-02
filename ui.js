@@ -12,9 +12,6 @@ const totalQuantity = document.getElementById("total-quantity");
 const totalValue = document.getElementById("total-value");
 
 
-const cityInput = document.getElementById("city-input");
-const weatherSearchBtn = document.getElementById("weather-search-btn");
-
 const weatherLoading = document.getElementById("weather-loading");
 const weatherError = document.getElementById("weather-error");
 const weatherContent = document.getElementById("weather-content");
@@ -30,7 +27,6 @@ const plantSearch = document.getElementById("plant-search");
 const categoryFilter = document.getElementById("category-filter");
 const sortPlants = document.getElementById("sort-plants");
 
-const addPlantBtn = document.getElementById("add-plant-btn");
 
 
 const plantForm = document.getElementById("plant-form");
@@ -44,9 +40,6 @@ const plantPrice = document.getElementById("plant-price");
 const plantImage = document.getElementById("plant-image");
 
 const formMessage = document.getElementById("form-message");
-
-const savePlantBtn = document.getElementById("save-plant-btn");
-const resetFormBtn = document.getElementById("reset-form-btn");
 
 
  const errorMsg = {
@@ -227,6 +220,29 @@ export function displayPlants( plants , append = false , isSearching = false) {
 
                  return filteredPlants;
                }
+
+
+               export function updatePlantsDisplay(plants) {
+
+               const searchTerm = plantSearch.value;
+               const selecyedCategory = categoryFilter.value;
+               const sortValue = sortPlants.value;
+
+               const filteredPlants = applyPlantsFilters(
+                plants,
+                searchTerm,
+                selectedCategory,
+                sortValue
+               );
+
+                    const isSearching = searchTerm.trim() !== "" ||
+                        selectedCategory !== "Tous";
+
+                displayPlants(filteredPlants, false, isSearching);
+}
+
+
+
 
                 
 
