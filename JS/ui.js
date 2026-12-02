@@ -183,7 +183,7 @@ export function sortPlantsList(plants, sortValue) {
 }
 
 
-export function applyPlantFilters(,plants, searchTerm, selectedCategory, sortValue) {
+export function applyPlantFilters(plants, searchTerm, selectedCategory, sortValue) {
 
     let filteredPlants = searchPlants(plants, searchTerm);
     filteredPlants = filterByCategory(filteredPlants, selectedCategory);
