@@ -110,8 +110,8 @@ export function displayPlants(plants, append = false, isSearching = false) {
         price.textContent = `Prix : ${plante.price} DH`;
 
         // Create Delete button
-        const btn = document.createElement("button");
-        btn.textContent = "Delete button";
+        const deletButton = document.createElement("button");
+        deletButton="Delete button";
 
         btn.addEventListener("click", function(event) {
             console.log("Delete button clicked");
@@ -123,7 +123,19 @@ export function displayPlants(plants, append = false, isSearching = false) {
 
         editButton.addEventListener("click", function(event) {
             console.log("Edit button clicked");
+
+         if(!editButton) {
+            const btn = deletButton.closest("[data-id]");
+            if(!btn) return  ; 
+            
+         }
+          
+
+           
+            
         });
+
+
 
         // Append elements to card
         card.append(
