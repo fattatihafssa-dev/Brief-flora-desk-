@@ -1,4 +1,4 @@
-// ================= DOM ELEMENTS =================
+
 
 const grid = document.getElementById("plants-container");
 const emptyInventory = document.getElementById("empty-inventory");
@@ -37,10 +37,17 @@ const formMessage = document.getElementById("form-message");
 
 const errorMsg = {
     criticalStock: "Stock critique"
+
 };
 
+const nameRegex =  /^[A-Za-zÀ-ÿ\s'-]{2,50}$/;
+const scientificNameRegex =  /^[A-Za-z\s.-]{2,60}$/;
+const quantityRegex =  /^\d+$/;
+const priceRegex = /^\d+(\.\d{1,2})?$/;
+const imageRegex = /^https?:\/\/.+\.(jpg|jpeg|png|webp)(\?.*)?$/i;
 
-// ================= DISPLAY =================
+
+
 
 export function displayPlants(plants, append = false, isSearching = false) {
 
@@ -137,7 +144,22 @@ export function displayPlants(plants, append = false, isSearching = false) {
 
 // ================= SEARCH / FILTER / SORT =================
 
+export function searchPlants(plants,searchTerm) {
 
+    const searchValue = searchTerm.trim().toLowerCase();
+
+
+    return plants.filter(plante => {
+        return (
+            plante.name.toLowerCase().includes(searchValue) ||
+            plante.scinetificName.toLowerCase().includes(searchValue)
+
+        );
+        
+
+          
+    });
+}
 
 export function filterByCategory(plants, selectedCategory) {
 
@@ -206,3 +228,10 @@ export function updatePlantsDisplay(plants, searchTerm, selectedCategory, sortVa
 
     displayPlants(filteredPlants, false, isSearching);
 }
+
+export function validatePlantForm(value, ) {
+
+    
+
+}
+  
