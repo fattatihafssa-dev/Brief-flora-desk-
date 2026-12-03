@@ -1,5 +1,4 @@
 
-
 const grid = document.getElementById("plants-container");
 const emptyInventory = document.getElementById("empty-inventory");
 const noResults = document.getElementById("no-results");
@@ -37,16 +36,7 @@ const formMessage = document.getElementById("form-message");
 
 const errorMsg = {
     criticalStock: "Stock critique"
-
 };
-
-const nameRegex =  /^[A-Za-zÀ-ÿ\s'-]{2,50}$/;
-const scientificNameRegex =  /^[A-Za-z\s.-]{2,60}$/;
-const quantityRegex =  /^\d+$/;
-const priceRegex = /^\d+(\.\d{1,2})?$/;
-const imageRegex = /^https?:\/\/.+\.(jpg|jpeg|png|webp)(\?.*)?$/i;
-
-
 
 
 export function displayPlants(plants, append = false, isSearching = false) {
@@ -79,7 +69,7 @@ export function displayPlants(plants, append = false, isSearching = false) {
         card.dataset.id = plante.id;
         card.className = "plante-card";
 
-        // Image + id badge (styled by ".plante-card > div" in your CSS)
+        // Image + id badge
         const imageContainer = document.createElement("div");
 
         const number = document.createElement("span");
@@ -89,6 +79,7 @@ export function displayPlants(plants, append = false, isSearching = false) {
         image.src = plante.image || "";
         image.alt = plante.name;
         image.loading = "lazy";
+
         image.onerror = () => {
             image.alt = "Image indisponible";
         };
@@ -118,6 +109,23 @@ export function displayPlants(plants, append = false, isSearching = false) {
         const price = document.createElement("p");
         price.textContent = `Prix : ${plante.price} DH`;
 
+        // Create Delete button
+        const btn = document.createElement("button");
+        btn.textContent = "Delete button";
+
+        btn.addEventListener("click", function(event) {
+            console.log("Delete button clicked");
+        });
+
+        // Create Edit button
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit button";
+
+        editButton.addEventListener("click", function(event) {
+            console.log("Edit button clicked");
+        });
+
+        // Append elements to card
         card.append(
             imageContainer,
             nameTitle,
@@ -126,10 +134,12 @@ export function displayPlants(plants, append = false, isSearching = false) {
             exposition,
             watering,
             quantity,
-            price
+            price,
+            btn,
+            editButton
         );
 
-        // Critical stock warning (added at the bottom of the card)
+        // Critical stock warning
         if (plante.quantity <= 5) {
             const warning = document.createElement("p");
             warning.textContent = errorMsg.criticalStock;
@@ -138,30 +148,26 @@ export function displayPlants(plants, append = false, isSearching = false) {
         }
 
         grid.append(card);
+
     });
 }
 
 
 // ================= SEARCH / FILTER / SORT =================
 
-export function searchPlants(plants,searchTerm) {
+function searchPlants(plants, searchTerm) {
 
     const searchValue = searchTerm.trim().toLowerCase();
-
 
     return plants.filter(plante => {
         return (
             plante.name.toLowerCase().includes(searchValue) ||
-            plante.scinetificName.toLowerCase().includes(searchValue)
-
+            plante.scientificName.toLowerCase().includes(searchValue)
         );
-        
-
-          
     });
 }
 
-export function filterByCategory(plants, selectedCategory) {
+function filterByCategory(plants, selectedCategory) {
 
     if (selectedCategory === "all") {
         return plants;
@@ -173,7 +179,7 @@ export function filterByCategory(plants, selectedCategory) {
 }
 
 
-export function sortPlantsList(plants, sortValue) {
+function sortPlantsList(plants, sortValue) {
 
     const sortedPlants = [...plants];
 
@@ -205,7 +211,7 @@ export function sortPlantsList(plants, sortValue) {
 }
 
 
-export function applyPlantFilters(plants, searchTerm, selectedCategory, sortValue) {
+function applyPlantFilters(plants, searchTerm, selectedCategory, sortValue) {
 
     let filteredPlants = searchPlants(plants, searchTerm);
     filteredPlants = filterByCategory(filteredPlants, selectedCategory);
@@ -228,10 +234,3 @@ export function updatePlantsDisplay(plants, searchTerm, selectedCategory, sortVa
 
     displayPlants(filteredPlants, false, isSearching);
 }
-
-export function validatePlantForm(value, ) {
-
-    
-
-}
-  
