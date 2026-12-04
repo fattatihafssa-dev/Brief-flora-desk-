@@ -1,5 +1,5 @@
 
-import { getPlants } from "./api.js";
+import { getPlants, createPlant } from "./api.js";
 
 import { updatePlantsDisplay } from "./ui.js";
 
@@ -46,14 +46,6 @@ if (addPlantBtn) {
         });
 
     });
-}
-
-
-
-
-
-
-
 
 // ================= LOAD PLANTS =================
 
@@ -144,8 +136,9 @@ if (grid) {
 }
 
 // ================= CREATE / UPDATE =================
+// ================= CREATE / UPDATE =================
 
-function handleSubmitPlant(formData) {
+async function handleSubmitPlant(formData) {
 
     const errors = validatePlantForm(formData);
 
@@ -166,39 +159,47 @@ function handleSubmitPlant(formData) {
         image: formData.image.trim()
     };
 
-    // UPDATE
-    if (plantId.value !== "") {
+    try {
 
-        const index = plants.findIndex(
-            plant => String(plant.id) === String(plantId.value)
-        );
+        // UPDATE
+        if (plantId.value !== "") {
 
-        if (index === -1) return;
+            // We will connect this to the PUT API next.
 
-        plantData.id = plants[index].id;
-        plantData.watering = plants[index].watering;
+            const index = plants.findIndex(
+                plant => String(plant.id) === String(plantId.value)
+            );
 
-        plants[index] = plantData;
+            if (index === -1) return;
 
-    } else {
+            plantData.id = plants[index].id;
+            plantData.watering = plants[index].watering;
 
-        // CREATE
-        plantData.id = Date.now();
-        plantData.watering = "";
+            plants[index] = plantData;
 
-        plants.push(plantData);
+        } else {
+
+            // CREATE
+            const newPlant = await createPlant(plantData);
+
+            plants.push(newPlant);
+        }
+
+        refreshPlants();
+
+        plantForm.reset();
+        plantId.value = "";
+
+    } catch (error) {
+        console.error("Error saving plant:", error);
+        formErrors.textContent = "Erreur lors de l'enregistrement.";
     }
-
-    refreshPlants();
-
-    plantForm.reset();
-    plantId.value = "";
 }
-
-// ================= FORM SUBMIT =================
+// =================
+//  FORM SUBMIT =================
 
 if (plantForm) {
-    plantForm.addEventListener("submit", function(event) {
+    plantForm.addEventListener("submit", async function(event) {
 
         event.preventDefault();
 
@@ -212,10 +213,9 @@ if (plantForm) {
             image: plantImage.value
         };
 
-        handleSubmitPlant(formData);
+        await handleSubmitPlant(formData);
     });
 }
-
 // ================= RESET FORM =================
 
 if (resetFormBtn) {
@@ -243,3 +243,4 @@ if (sortSelect) {
 // ================= START APPLICATION =================
 
 loadPlants();
+  }
