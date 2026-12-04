@@ -3,6 +3,17 @@ const grid = document.getElementById("plants-container");
 const emptyInventory = document.getElementById("empty-inventory");
 const noResults = document.getElementById("no-results");
 
+const plantForm = document.getElementById("plant-form");
+
+const plantId = document.getElementById("plant-id");
+const plantName = document.getElementById("plant-name");
+const scientificName = document.getElementById("scientific-name");
+const plantCategory = document.getElementById("plant-category");
+const plantExposure = document.getElementById("plant-exposure");
+const plantQuantity = document.getElementById("plant-quantity");
+const plantPrice = document.getElementById("plant-price");
+const plantImage = document.getElementById("plant-image");
+
 // DISPLAY PLANTS
 export function displayPlants(plants, isSearching = false) {
     if (!grid) return;
@@ -178,3 +189,4 @@ export function updatePlantsDisplay(
     displayPlants(filteredPlants, isSearching);
 }
 
+ 
