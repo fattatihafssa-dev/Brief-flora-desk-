@@ -5,6 +5,11 @@ import { updatePlantsDisplay } from "./ui.js";
 
 import { validatePlantForm } from "./validation.js";
 
+import {
+    getCityCoordinates,
+    getWeather
+} from "./weather.js";
+
 // ================= STATE =================
 
 let plants = [];
@@ -37,6 +42,78 @@ const addPlantBtn = document.getElementById("add-plant-btn");
 const totalReferences = document.getElementById("total-references");
 const totalQuantity = document.getElementById("total-quantity");
 const totalValue = document.getElementById("total-value");
+
+// ================= WEATHER ELEMENTS =================
+
+const cityInput = document.getElementById("city-input");
+const weatherSearchBtn = document.getElementById("weather-search-btn");
+
+const weatherLoading = document.getElementById("weather-loading");
+const weatherError = document.getElementById("weather-error");
+const weatherContent = document.getElementById("weather-content");
+
+const weatherCity = document.getElementById("weather-city");
+const weatherDescription = document.getElementById("weather-description");
+const weatherTemperature = document.getElementById("weather-temperature");
+const weatherWind = document.getElementById("weather-wind");
+const weatherPrecipitation = document.getElementById("weather-precipitation");
+const weatherAdviceText = document.getElementById("weather-advice-text");
+
+
+
+async function handleWeatherSearch() {
+
+    const city = cityInput.value.trim();
+
+    // Check if the input is empty
+    if (!city) {
+        weatherError.textContent = "Veuillez entrer une ville.";
+        weatherError.hidden = false;
+        return;
+    }
+
+    // Show loading message
+    weatherLoading.hidden = false;
+    weatherError.hidden = true;
+    weatherContent.hidden = true;
+
+    try {
+
+        // STEP 1: Get city coordinates
+        const cityData = await getCityCoordinates(city);
+
+        // STEP 2: Get weather information
+        const weather = await getWeather(
+            cityData.latitude,
+            cityData.longitude
+        );
+
+        // STEP 3: Display city name
+        weatherCity.textContent =
+            `${cityData.name}, ${cityData.country}`;
+
+        // STEP 4: Display weather information
+        weatherTemperature.textContent =
+            weather.temperature_2m;
+
+        weatherWind.textContent =
+            weather.wind_speed_10m;
+
+        weatherPrecipitation.textContent =
+            weather.precipitation;
+
+        // Hide loading and show results
+        weatherLoading.hidden = true;
+        weatherContent.hidden = false;
+
+    } catch (error) {
+
+        weatherLoading.hidden = true;
+        weatherError.textContent = error.message;
+        weatherError.hidden = false;
+    }
+}
+
 
 
 if (addPlantBtn) {
