@@ -34,6 +34,11 @@ const formErrors = document.getElementById("form-errors");
 
 const addPlantBtn = document.getElementById("add-plant-btn");
 
+const totalReferences = document.getElementById("total-references");
+const totalQuantity = document.getElementById("total-quantity");
+const totalValue = document.getElementById("total-value");
+
+
 if (addPlantBtn) {
     addPlantBtn.addEventListener("click", function() {
 
@@ -58,6 +63,28 @@ async function loadPlants() {
     }
 }
 
+
+function updateDashboard() {
+
+    totalReferences.textContent = plants.length;
+
+    const quantity = plants.reduce((total, plant) => {
+        return total + Number(plant.quantity || 0);
+
+    },0);
+
+    totalQuantity.textContent = quantity;
+
+    const value = plants.reduce((total , plant) => {
+        return total + Number(plant.quantity)* Number(plant.price);
+
+    },0);
+
+      totalValue.textContent  = value.toFixed(2) + "DH";
+}
+
+
+
 // ================= REFRESH DISPLAY =================
 
 function refreshPlants() {
@@ -67,8 +94,10 @@ function refreshPlants() {
         categoryFilter.value,
         sortSelect.value
     );
-}
 
+
+updateDashboard()
+}
 // ================= DELETE PLANT =================
 
 function handleDeletePlant(id) {
@@ -84,6 +113,7 @@ function handleDeletePlant(id) {
 
     refreshPlants();
 }
+
 
 // ================= EDIT PLANT =================
 
