@@ -1,4 +1,5 @@
 
+
 const BASE_URL = "./data/plant.json";
 
 export async function getPlants() {
@@ -14,7 +15,7 @@ export async function getPlants() {
         return data.plants;
 
     } catch (error) {
-        console.error(error);
+        console.error("Error loading plants", error);
         throw error;
     }
 }
