@@ -201,4 +201,7 @@ export function getWeatherDescription(code) {
     return "Conditions normales : maintenez votre routine habituelle d'arrosage.";
 }
         
-    
+    export function displayWeatherError(message) {
+     document.getElementById("weather-loading").hidden = true;
+     document.getElementById("weather")
+    }
