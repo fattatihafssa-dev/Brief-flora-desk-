@@ -1,3 +1,34 @@
+export function showMessages(text, type = "info") {
+
+    // Create the paragraph
+    const message = document.createElement("p");
+
+    // Add the text
+    message.textContent = text;
+
+    // Add the default class
+    message.className = "text-center text-muted";
+
+    // Choose the message style
+    if (type === "error") {
+        message.className = "text-center text-red-600";
+    }
+
+    if (type === "success") {
+        message.className = "text-center text-green-600";
+    }
+
+    if (type === "warning") {
+        message.className = "text-center text-yellow-600";
+    }
+
+    // Select the container
+    const container = document.getElementById("messages-container");
+
+    // Insert the message
+    container.replaceChildren(message);
+}
+
 
 function searchPlants(plants, search) {
     return plants.filter(plant => {
@@ -140,10 +171,7 @@ export function displayWeather(weather, cityData) {
 
     weatherWind.textContent = `${weather.wind_speed_10m} km/h`;
 
-   weatherPrecipitation.textContent =
-    weather.precipitation === 0
-        ? "Aucune précipitation"
-        : `${weather.precipitation} mm`;
+   
 
     document.getElementById("weather-loading").hidden = true;
 

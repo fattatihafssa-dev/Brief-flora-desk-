@@ -7,7 +7,8 @@ import {
     getWeatherDescription,
     getPlantAdvice,
     showWeatherLoading,
-    displayWeatherError
+    displayWeatherError,
+    showMessages
 } from "./ui.js";
 
 import { validatePlantForm } from "./validation.js";
@@ -45,6 +46,9 @@ const resetFormBtn = document.getElementById("reset-form-btn");
 const formErrors = document.getElementById("form-errors");
 
 const addPlantBtn = document.getElementById("add-plant-btn");
+const savePlantBtn = document.getElementById("save-plant-btn");
+
+
 
 const totalReferences = document.getElementById("total-references");
 const totalQuantity = document.getElementById("total-quantity");
@@ -65,10 +69,6 @@ const weatherTemperature = document.getElementById("weather-temperature");
 const weatherWind = document.getElementById("weather-wind");
 const weatherPrecipitation = document.getElementById("weather-precipitation");
 const weatherAdviceText = document.getElementById("weather-advice-text");
-
-
-
-
 async function handleWeatherSearch() {
 
     const city = cityInput.value.trim();
@@ -118,8 +118,6 @@ async function handleWeatherSearch() {
 if (weatherSearchBtn) {
     weatherSearchBtn.addEventListener("click", handleWeatherSearch);
 }
-
-
 
 if (addPlantBtn) {
     addPlantBtn.addEventListener("click", function() {
@@ -180,22 +178,6 @@ function refreshPlants() {
     );
 
     updateDashboard();
-}
-
-
-function handleDeletePlant(id) {
-
-    const confirmed = confirm(
-        "Voulez-vous vraiment supprimer cette plante ?"
-    );
-
-    if (!confirmed) return;
-
-    plants = plants.filter(
-        plant => String(plant.id) !== String(id)
-    );
-
-    refreshPlants();
 }
 
 
