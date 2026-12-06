@@ -1339,6 +1339,16 @@
       "price": 56.84,
       "image": "",
       "id": "hGRWhMQEvDQ"
+    },
+    {
+      "name": "wadie",
+      "scientificName": "monster bayda",
+      "category": "aromatic",
+      "exposition": "partial",
+      "quantity": 1,
+      "price": 0.04,
+      "image": "https://www.pokemon.com/static-assets/content-assets/cms2/img/pokedex/full/025.png",
+      "id": "VGIzFeCC3Ms"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -1,24 +1,32 @@
 
-const BASE_URL = "http://localhost:3000/plants";
+const BASE_URL = "./data/plant.json";
 
-// GET PLANTS
+
+
 export async function getPlants() {
-    try {
-        const response = await fetch(BASE_URL);
+    const response = await fetch(BASE_URL);
 
-        if (!response.ok) {
-            throw new Error("Unable to fetch plants");
-        }
-
-        return await response.json();
-
-    } catch (error) {
-        console.error("Error loading plants:", error);
-        throw error;
+    if (!response.ok) {
+        throw new Error("Unable to fetch plants");
     }
+
+    const data = await response.json();
+
+    // Check if the response is an array
+    if (Array.isArray(data)) {
+        return data;
+    }
+
+    // Check if the response contains a plants array
+    if (Array.isArray(data.plants)) {
+        return data.plants;
+    }
+
+    throw new Error("The API did not return a valid plants array.");
 }
 
-// CREATE PLANT
+
+
 export async function createPlant(plantData) {
     const response = await fetch(BASE_URL, {
         method: "POST",

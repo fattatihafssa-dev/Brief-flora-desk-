@@ -10,11 +10,11 @@ import {
     getWeather
 } from "./weather.js";
 
-// ================= STATE =================
+
 
 let plants = [];
 
-// ================= DOM ELEMENTS =================
+
 
 const grid = document.getElementById("plants-container");
 
@@ -36,14 +36,13 @@ const plantImage = document.getElementById("plant-image");
 const resetFormBtn = document.getElementById("reset-form-btn");
 const formErrors = document.getElementById("form-errors");
 
-
 const addPlantBtn = document.getElementById("add-plant-btn");
 
 const totalReferences = document.getElementById("total-references");
 const totalQuantity = document.getElementById("total-quantity");
 const totalValue = document.getElementById("total-value");
 
-// ================= WEATHER ELEMENTS =================
+
 
 const cityInput = document.getElementById("city-input");
 const weatherSearchBtn = document.getElementById("weather-search-btn");
@@ -65,34 +64,28 @@ async function handleWeatherSearch() {
 
     const city = cityInput.value.trim();
 
-    // Check if the input is empty
     if (!city) {
         weatherError.textContent = "Veuillez entrer une ville.";
         weatherError.hidden = false;
         return;
     }
 
-    // Show loading message
     weatherLoading.hidden = false;
     weatherError.hidden = true;
     weatherContent.hidden = true;
 
     try {
 
-        // STEP 1: Get city coordinates
         const cityData = await getCityCoordinates(city);
 
-        // STEP 2: Get weather information
         const weather = await getWeather(
             cityData.latitude,
             cityData.longitude
         );
 
-        // STEP 3: Display city name
         weatherCity.textContent =
             `${cityData.name}, ${cityData.country}`;
 
-        // STEP 4: Display weather information
         weatherTemperature.textContent =
             weather.temperature_2m;
 
@@ -102,7 +95,6 @@ async function handleWeatherSearch() {
         weatherPrecipitation.textContent =
             weather.precipitation;
 
-        // Hide loading and show results
         weatherLoading.hidden = true;
         weatherContent.hidden = false;
 
@@ -112,6 +104,12 @@ async function handleWeatherSearch() {
         weatherError.textContent = error.message;
         weatherError.hidden = false;
     }
+}
+
+// CONNECT WEATHER BUTTON
+
+if (weatherSearchBtn) {
+    weatherSearchBtn.addEventListener("click", handleWeatherSearch);
 }
 
 
@@ -128,17 +126,23 @@ if (addPlantBtn) {
         });
 
     });
+}
 
-// ================= LOAD PLANTS =================
 
 async function loadPlants() {
+
     try {
+
         plants = await getPlants();
+
         refreshPlants();
+
     } catch (error) {
+
         console.error("Unable to load plants:", error);
     }
 }
+
 
 
 function updateDashboard() {
@@ -147,24 +151,20 @@ function updateDashboard() {
 
     const quantity = plants.reduce((total, plant) => {
         return total + Number(plant.quantity || 0);
-
-    },0);
+    }, 0);
 
     totalQuantity.textContent = quantity;
 
-    const value = plants.reduce((total , plant) => {
-        return total + Number(plant.quantity)* Number(plant.price);
+    const value = plants.reduce((total, plant) => {
+        return total + Number(plant.quantity) * Number(plant.price);
+    }, 0);
 
-    },0);
-
-      totalValue.textContent  = value.toFixed(2) + "DH";
+    totalValue.textContent = value.toFixed(2) + " DH";
 }
 
 
-
-// ================= REFRESH DISPLAY =================
-
 function refreshPlants() {
+
     updatePlantsDisplay(
         plants,
         plantSearch.value,
@@ -172,12 +172,12 @@ function refreshPlants() {
         sortSelect.value
     );
 
-
-updateDashboard()
+    updateDashboard();
 }
-// ================= DELETE PLANT =================
+
 
 function handleDeletePlant(id) {
+
     const confirmed = confirm(
         "Voulez-vous vraiment supprimer cette plante ?"
     );
@@ -192,9 +192,9 @@ function handleDeletePlant(id) {
 }
 
 
-// ================= EDIT PLANT =================
 
 function handleEditPlant(id) {
+
     const selectedPlant = plants.find(
         plant => String(plant.id) === String(id)
     );
@@ -217,9 +217,9 @@ function handleEditPlant(id) {
     });
 }
 
-// ================= BUTTON CONNECTION =================
 
 if (grid) {
+
     grid.addEventListener("click", function(event) {
 
         const button = event.target.closest("button[data-action]");
@@ -239,11 +239,11 @@ if (grid) {
         if (button.dataset.action === "edit") {
             handleEditPlant(id);
         }
+
     });
 }
 
-// ================= CREATE / UPDATE =================
-// ================= CREATE / UPDATE =================
+
 
 async function handleSubmitPlant(formData) {
 
@@ -269,9 +269,8 @@ async function handleSubmitPlant(formData) {
     try {
 
         // UPDATE
-        if (plantId.value !== "") {
 
-            // We will connect this to the PUT API next.
+        if (plantId.value !== "") {
 
             const index = plants.findIndex(
                 plant => String(plant.id) === String(plantId.value)
@@ -287,6 +286,7 @@ async function handleSubmitPlant(formData) {
         } else {
 
             // CREATE
+
             const newPlant = await createPlant(plantData);
 
             plants.push(newPlant);
@@ -298,14 +298,16 @@ async function handleSubmitPlant(formData) {
         plantId.value = "";
 
     } catch (error) {
+
         console.error("Error saving plant:", error);
         formErrors.textContent = "Erreur lors de l'enregistrement.";
     }
 }
-// =================
-//  FORM SUBMIT =================
+
+
 
 if (plantForm) {
+
     plantForm.addEventListener("submit", async function(event) {
 
         event.preventDefault();
@@ -321,19 +323,23 @@ if (plantForm) {
         };
 
         await handleSubmitPlant(formData);
+
     });
 }
-// ================= RESET FORM =================
+
+
 
 if (resetFormBtn) {
+
     resetFormBtn.addEventListener("click", function() {
+
         plantForm.reset();
         plantId.value = "";
         formErrors.textContent = "";
+
     });
 }
 
-// ================= SEARCH / FILTER / SORT =================
 
 if (plantSearch) {
     plantSearch.addEventListener("input", refreshPlants);
@@ -347,7 +353,6 @@ if (sortSelect) {
     sortSelect.addEventListener("change", refreshPlants);
 }
 
-// ================= START APPLICATION =================
+
 
 loadPlants();
-  }

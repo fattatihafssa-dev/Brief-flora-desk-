@@ -1,192 +1,204 @@
 
-const grid = document.getElementById("plants-container");
-const emptyInventory = document.getElementById("empty-inventory");
-const noResults = document.getElementById("no-results");
+function searchPlants(plants, search) {
+    return plants.filter(plant => {
+        return plant.name.toLowerCase().includes(search.toLowerCase());
+    });
+}
 
-const plantForm = document.getElementById("plant-form");
+function filterPlants(plants, category) {
+    if (category === "all") {
+        return plants;
+    }
 
-const plantId = document.getElementById("plant-id");
-const plantName = document.getElementById("plant-name");
-const scientificName = document.getElementById("scientific-name");
-const plantCategory = document.getElementById("plant-category");
-const plantExposure = document.getElementById("plant-exposure");
-const plantQuantity = document.getElementById("plant-quantity");
-const plantPrice = document.getElementById("plant-price");
-const plantImage = document.getElementById("plant-image");
+    return plants.filter(plant => {
+        return plant.category === category;
+    });
+}
 
-// DISPLAY PLANTS
-export function displayPlants(plants, isSearching = false) {
+function sortPlants(plants, sort) {
+    const copy = [...plants];
+
+    switch (sort) {
+        case "name-asc":
+            return copy.sort((a, b) =>
+                a.name.localeCompare(b.name)
+            );
+
+        case "name-desc":
+            return copy.sort((a, b) =>
+                b.name.localeCompare(a.name)
+            );
+
+        case "price-asc":
+            return copy.sort((a, b) => a.price - b.price);
+
+        case "price-desc":
+            return copy.sort((a, b) => b.price - a.price);
+
+        case "quantity-asc":
+            return copy.sort((a, b) => a.quantity - b.quantity);
+
+        case "quantity-desc":
+            return copy.sort((a, b) => b.quantity - a.quantity);
+
+        default:
+            return copy;
+    }
+}
+
+// ================= DISPLAY PLANTS =================
+
+export function updatePlantsDisplay(
+    plants,
+    search = "",
+    category = "all",
+    sort = "name-asc"
+) {
+    const grid = document.getElementById("plants-container");
+
+    const emptyInventory = document.getElementById("empty-inventory");
+    const noResults = document.getElementById("no-results");
+
+    if (!Array.isArray(plants)) {
+        console.error("Plants must be an array:", plants);
+        return;
+    }
+
     if (!grid) return;
 
+    // SEARCH
+    let result = searchPlants(plants, search);
+
+    // FILTER
+    result = filterPlants(result, category);
+
+    // SORT
+    result = sortPlants(result, sort);
+
+    // CLEAR OLD CARDS
     grid.replaceChildren();
 
+    // EMPTY INVENTORY
     if (plants.length === 0) {
-        if (emptyInventory) {
-            emptyInventory.hidden = isSearching;
-        }
+        if (emptyInventory) emptyInventory.hidden = false;
+        if (noResults) noResults.hidden = true;
+        return;
+    }
 
-        if (noResults) {
-            noResults.hidden = !isSearching;
-        }
-
+    // NO RESULTS
+    if (result.length === 0) {
+        if (emptyInventory) emptyInventory.hidden = true;
+        if (noResults) noResults.hidden = false;
         return;
     }
 
     if (emptyInventory) emptyInventory.hidden = true;
     if (noResults) noResults.hidden = true;
 
-    plants.forEach(plante => {
+    // DISPLAY CARDS
+    result.forEach(plant => {
         const card = document.createElement("article");
-        card.className = "plante-card";
-        card.dataset.id = plante.id;
 
-        const image = document.createElement("img");
-        image.src = plante.image || "";
-        image.alt = plante.name;
+        card.className = "plant-card";
+        card.dataset.id = plant.id;
 
-        const name = document.createElement("h3");
-        name.textContent = plante.name;
+        card.innerHTML = `
+            <img src="${plant.image || ""}" alt="${plant.name}">
 
-        const scientificName = document.createElement("p");
-        scientificName.textContent = plante.scientificName;
+            <div class="plant-card-content">
+                <h3>${plant.name}</h3>
 
-        const category = document.createElement("p");
-        category.textContent = `Catégorie : ${plante.category}`;
+                <p>${plant.scientificName || ""}</p>
+                <p>Catégorie : ${plant.category}</p>
+                <p>Exposition : ${plant.exposition}</p>
+                <p>Quantité : ${plant.quantity}</p>
+                <p>Prix : ${plant.price} DH</p>
 
-        const exposure = document.createElement("p");
-        exposure.textContent = `Exposition : ${plante.exposition}`;
+                ${plant.quantity <= 5
+                    ? '<p class="critical-stock">Stock critique</p>'
+                    : ""
+                }
 
-        const quantity = document.createElement("p");
-        quantity.textContent = `Quantité : ${plante.quantity}`;
+                <button type="button" data-action="edit">
+                    Modifier
+                </button>
 
-        const price = document.createElement("p");
-        price.textContent = `Prix : ${plante.price} DH`;
-
-        // DELETE BUTTON
-        const deleteButton = document.createElement("button");
-        deleteButton.textContent = "Supprimer";
-        deleteButton.type = "button";
-        deleteButton.dataset.action = "delete";
-
-        // EDIT BUTTON
-        const editButton = document.createElement("button");
-        editButton.textContent = "Modifier";
-        editButton.type = "button";
-        editButton.dataset.action = "edit";
-
-        // CRITICAL STOCK
-        if (Number(plante.quantity) <= 5) {
-            const warning = document.createElement("p");
-            warning.textContent = "Stock critique";
-            warning.className = "text-red-600";
-
-            card.append(warning);
-        }
-
-        card.append(
-            image,
-            name,
-            scientificName,
-            category,
-            exposure,
-            quantity,
-            price,
-            deleteButton,
-            editButton
-        );
+                <button type="button" data-action="delete">
+                    Supprimer
+                </button>
+            </div>
+        `;
 
         grid.append(card);
     });
 }
 
-// SEARCH
-function searchPlants(plants, searchTerm) {
-    const searchValue = searchTerm.trim().toLowerCase();
+export function displayWeather(weather , citydata) {
 
-    return plants.filter(plante =>
-        plante.name.toLowerCase().includes(searchValue) ||
-        (plante.scientificName || "").toLowerCase().includes(searchValue)
-    );
+     const weatherCity = document.getElementById("weather-city");
+    const weatherTemperature = document.getElementById("weather-temperature");
+    const weatherWind = document.getElementById("weather-wind");
+    const weatherPrecipitation = document.getElementById("weather-precipitation");
+
+    weatherCity.textContent = `${citydata.name}, ${citydata.country}`;
+    weatherTemperature.textContent = `${weather.temperature_2m} °C`;
+    weatherWind.textContent = `${weather.wind_speed_10m} km/h`;
+
+    weatherPrecipitation.textContent = `${weather.precipitation} mm`;
+
+    document.getElementById("weather-loading").hidden = true;
+    document.getElementById("weather-content").hidden = false;
 }
 
-// FILTER
-function filterByCategory(plants, selectedCategory) {
-    if (selectedCategory === "all") {
-        return plants;
-    }
+export function getWeatherDescription(code) {
 
-    return plants.filter(
-        plante => plante.category === selectedCategory
-    );
+    const description = {
+         0: "Ciel dégagé",
+        1: "Principalement dégagé",
+        2: "Partiellement nuageux",
+        3: "Couvert",
+        45: "Brouillard",
+        48: "Brouillard givrant",
+        51: "Bruine légère",
+        53: "Bruine modérée",
+        55: "Bruine dense",
+        61: "Pluie légère",
+        63: "Pluie modérée",
+        65: "Pluie forte",
+        71: "Neige légère",
+        73: "Neige modérée",
+        75: "Neige forte",
+        80: "Averses légères",
+        81: "Averses modérées",
+        82: "Averses violentes",
+        95: "Orage",
+        96: "Orage avec grêle",
+        99: "Orage avec forte grêle"
+    };
+
+    return descriptions[code] || "Conditions inconnues";
 }
 
-// SORT
-function sortPlantsList(plants, sortValue) {
-    const sortedPlants = [...plants];
+    export function getPlantAdvice(weather) {
 
-    if (sortValue === "name-asc") {
-        sortedPlants.sort((a, b) =>
-            a.name.localeCompare(b.name)
-        );
+        const temperature = weather.temperature_2m ;
+        const precipitation = weather.precipitation;
+        const wind = weather.wind_speed_10m;
+
+
+        if(precipitation > 10) {
+
+            return "Pluie détectée : évitez d'arrozer inutilement vos plantes.";
+
+        }
+        if(temperature >= 30) {
+            return "Tepmerature élevée : vérifiez régulièrement l'humidité du sol.";
+        }
+        if(wind >=30) {
+            return "Vent fort : protégez les plantes sensibles.";
     }
 
-    if (sortValue === "name-desc") {
-        sortedPlants.sort((a, b) =>
-            b.name.localeCompare(a.name)
-        );
-    }
-
-    if (sortValue === "quantity-asc") {
-        sortedPlants.sort((a, b) =>
-            Number(a.quantity) - Number(b.quantity)
-        );
-    }
-
-    if (sortValue === "quantity-desc") {
-        sortedPlants.sort((a, b) =>
-            Number(b.quantity) - Number(a.quantity)
-        );
-    }
-
-    if (sortValue === "price-asc") {
-        sortedPlants.sort((a, b) =>
-            Number(a.price) - Number(b.price)
-        );
-    }
-
-    if (sortValue === "price-desc") {
-        sortedPlants.sort((a, b) =>
-            Number(b.price) - Number(a.price)
-        );
-    }
-
-    return sortedPlants;
+    return "Conditions normales : maintenez votre routine habituelle d'arrosage.";
 }
-
-// APPLY SEARCH, FILTER AND SORT
-export function updatePlantsDisplay(
-    plants,
-    searchTerm,
-    selectedCategory,
-    sortValue
-) {
-    let filteredPlants = searchPlants(plants, searchTerm);
-
-    filteredPlants = filterByCategory(
-        filteredPlants,
-        selectedCategory
-    );
-
-    filteredPlants = sortPlantsList(
-        filteredPlants,
-        sortValue
-    );
-
-    const isSearching =
-        searchTerm.trim() !== "" ||
-        selectedCategory !== "all";
-
-    displayPlants(filteredPlants, isSearching);
-}
-
- 
+        
+    
