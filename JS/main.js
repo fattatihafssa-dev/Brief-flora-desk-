@@ -1,7 +1,14 @@
 
 import { getPlants, createPlant } from "./api.js";
 
-import { updatePlantsDisplay } from "./ui.js";
+import {
+    updatePlantsDisplay,
+    displayWeather,
+    getWeatherDescription,
+    getPlantAdvice,
+    showWeatherLoading,
+    displayWeatherError
+} from "./ui.js";
 
 import { validatePlantForm } from "./validation.js";
 
@@ -60,49 +67,48 @@ const weatherAdviceText = document.getElementById("weather-advice-text");
 
 
 
+
 async function handleWeatherSearch() {
 
     const city = cityInput.value.trim();
 
+    // Check if input is empty
     if (!city) {
-        weatherError.textContent = "Veuillez entrer une ville.";
-        weatherError.hidden = false;
+        displayWeatherError("Veuillez entrer une ville.");
         return;
     }
 
-    weatherLoading.hidden = false;
-    weatherError.hidden = true;
-    weatherContent.hidden = true;
+    // Show loading
+    showWeatherLoading();
 
     try {
 
+        // 1. Get city coordinates
         const cityData = await getCityCoordinates(city);
 
+        // 2. Get weather information
         const weather = await getWeather(
             cityData.latitude,
             cityData.longitude
         );
 
-        weatherCity.textContent =
-            `${cityData.name}, ${cityData.country}`;
+        
 
-        weatherTemperature.textContent =
-            weather.temperature_2m;
+        // 3. Display weather
+        displayWeather(weather, cityData);
 
-        weatherWind.textContent =
-            weather.wind_speed_10m;
+        // 4. Display weather description
+        weatherDescription.textContent =
+            getWeatherDescription(weather.weather_code);
 
-        weatherPrecipitation.textContent =
-            weather.precipitation;
-
-        weatherLoading.hidden = true;
-        weatherContent.hidden = false;
+        // 5. Display plant advice
+        weatherAdviceText.textContent =
+            getPlantAdvice(weather);
 
     } catch (error) {
 
-        weatherLoading.hidden = true;
-        weatherError.textContent = error.message;
-        weatherError.hidden = false;
+        displayWeatherError(error.message);
+
     }
 }
 
@@ -356,3 +362,5 @@ if (sortSelect) {
 
 
 loadPlants();
+// LOAD DEFAULT WEATHER
+handleWeatherSearch();

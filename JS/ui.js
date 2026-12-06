@@ -46,7 +46,7 @@ function sortPlants(plants, sort) {
     }
 }
 
-// ================= DISPLAY PLANTS =================
+
 
 export function updatePlantsDisplay(
     plants,
@@ -66,26 +66,20 @@ export function updatePlantsDisplay(
 
     if (!grid) return;
 
-    // SEARCH
     let result = searchPlants(plants, search);
 
-    // FILTER
     result = filterPlants(result, category);
 
-    // SORT
     result = sortPlants(result, sort);
 
-    // CLEAR OLD CARDS
     grid.replaceChildren();
 
-    // EMPTY INVENTORY
     if (plants.length === 0) {
         if (emptyInventory) emptyInventory.hidden = false;
         if (noResults) noResults.hidden = true;
         return;
     }
 
-    // NO RESULTS
     if (result.length === 0) {
         if (emptyInventory) emptyInventory.hidden = true;
         if (noResults) noResults.hidden = false;
@@ -95,7 +89,6 @@ export function updatePlantsDisplay(
     if (emptyInventory) emptyInventory.hidden = true;
     if (noResults) noResults.hidden = true;
 
-    // DISPLAY CARDS
     result.forEach(plant => {
         const card = document.createElement("article");
 
@@ -133,27 +126,32 @@ export function updatePlantsDisplay(
     });
 }
 
-export function displayWeather(weather , citydata) {
 
-     const weatherCity = document.getElementById("weather-city");
+export function displayWeather(weather, cityData) {
+
+    const weatherCity = document.getElementById("weather-city");
     const weatherTemperature = document.getElementById("weather-temperature");
     const weatherWind = document.getElementById("weather-wind");
     const weatherPrecipitation = document.getElementById("weather-precipitation");
 
-    weatherCity.textContent = `${citydata.name}, ${citydata.country}`;
+    weatherCity.textContent = `${cityData.name}, ${cityData.country}`;
+
     weatherTemperature.textContent = `${weather.temperature_2m} °C`;
+
     weatherWind.textContent = `${weather.wind_speed_10m} km/h`;
 
     weatherPrecipitation.textContent = `${weather.precipitation} mm`;
 
     document.getElementById("weather-loading").hidden = true;
+
     document.getElementById("weather-content").hidden = false;
 }
 
+
 export function getWeatherDescription(code) {
 
-    const description = {
-         0: "Ciel dégagé",
+    const descriptions = {
+        0: "Ciel dégagé",
         1: "Principalement dégagé",
         2: "Partiellement nuageux",
         3: "Couvert",
@@ -179,29 +177,49 @@ export function getWeatherDescription(code) {
     return descriptions[code] || "Conditions inconnues";
 }
 
-    export function getPlantAdvice(weather) {
 
-        const temperature = weather.temperature_2m ;
-        const precipitation = weather.precipitation;
-        const wind = weather.wind_speed_10m;
+export function getPlantAdvice(weather) {
 
+    const temperature = weather.temperature_2m;
+    const precipitation = weather.precipitation;
+    const wind = weather.wind_speed_10m;
 
-        if(precipitation > 10) {
+    if (precipitation > 0) {
+        return "Pluie détectée : évitez d'arroser inutilement vos plantes.";
+    }
 
-            return "Pluie détectée : évitez d'arrozer inutilement vos plantes.";
+    if (temperature >= 30) {
+        return "Température élevée : vérifiez régulièrement l'humidité du sol.";
+    }
 
-        }
-        if(temperature >= 30) {
-            return "Tepmerature élevée : vérifiez régulièrement l'humidité du sol.";
-        }
-        if(wind >=30) {
-            return "Vent fort : protégez les plantes sensibles.";
+    if (wind >= 30) {
+        return "Vent fort : protégez les plantes sensibles.";
     }
 
     return "Conditions normales : maintenez votre routine habituelle d'arrosage.";
 }
-        
-    export function displayWeatherError(message) {
-     document.getElementById("weather-loading").hidden = true;
-     document.getElementById("weather")
-    }
+
+
+export function showWeatherLoading() {
+
+    document.getElementById("weather-loading").hidden = false;
+
+    document.getElementById("weather-error").hidden = true;
+
+    document.getElementById("weather-content").hidden = true;
+}
+
+
+
+export function displayWeatherError(message) {
+
+    document.getElementById("weather-loading").hidden = true;
+
+    document.getElementById("weather-content").hidden = true;
+
+    const error = document.getElementById("weather-error");
+
+    error.textContent = message;
+
+    error.hidden = false;
+}
