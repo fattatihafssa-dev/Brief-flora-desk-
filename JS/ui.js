@@ -140,7 +140,10 @@ export function displayWeather(weather, cityData) {
 
     weatherWind.textContent = `${weather.wind_speed_10m} km/h`;
 
-    weatherPrecipitation.textContent = `${weather.precipitation} mm`;
+   weatherPrecipitation.textContent =
+    weather.precipitation === 0
+        ? "Aucune précipitation"
+        : `${weather.precipitation} mm`;
 
     document.getElementById("weather-loading").hidden = true;
 
