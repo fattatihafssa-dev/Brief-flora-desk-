@@ -31,6 +31,7 @@ const sortSelect = document.getElementById("sort-plants");
 
 const plantForm = document.getElementById("plant-form");
 
+
 const plantId = document.getElementById("plant-id");
 const plantName = document.getElementById("plant-name");
 const scientificName = document.getElementById("scientific-name");
@@ -317,6 +318,7 @@ if (plantForm) {
     plantForm.addEventListener("submit", async function(event) {
 
         event.preventDefault();
+
 
         const formData = {
             name: plantName.value,
