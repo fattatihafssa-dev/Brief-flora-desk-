@@ -3,6 +3,7 @@ import { getPlants } from "./api.js";
 
 import {
     updatePlantsDisplay,
+    resetPagination,
     displayWeather,
     getWeatherDescription,
     getPlantAdvice,
@@ -15,6 +16,8 @@ import { fillForm } from "./validation.js";
 import { getCityCoordinates, getWeather } from "./weather.js";
 
 import { savePlants, getSavedPlants } from "./STORAGE.js";
+
+
 
 
 
@@ -342,21 +345,25 @@ if (resetFormBtn) {
 
 
 if (plantSearch) {
-
-    plantSearch.addEventListener("input", refreshPlants);
+    plantSearch.addEventListener("input", function() {
+        resetPagination();
+        refreshPlants();
+    });
 }
 
 if (categoryFilter) {
-
-    categoryFilter.addEventListener("change", refreshPlants);
+    categoryFilter.addEventListener("change", function() {
+        resetPagination();
+        refreshPlants();
+    });
 }
 
 if (sortSelect) {
-
-    sortSelect.addEventListener("change", refreshPlants);
+    sortSelect.addEventListener("change", function() {
+        resetPagination();
+        refreshPlants();
+    });
 }
-
-
 
 async function loadPlants() {
 

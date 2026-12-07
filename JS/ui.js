@@ -1,5 +1,4 @@
 
-
 export function showMessages(text, type = "info") {
 
     const message = document.createElement("p");
@@ -28,6 +27,7 @@ export function showMessages(text, type = "info") {
 }
 
 
+// SEARCH PLANTS
 
 function searchPlants(plants, search) {
 
@@ -45,6 +45,7 @@ function searchPlants(plants, search) {
 }
 
 
+// FILTER PLANTS
 
 function filterPlants(plants, category) {
 
@@ -68,7 +69,7 @@ function filterPlants(plants, category) {
 }
 
 
-
+// SORT PLANTS
 
 function sortPlants(plants, sort) {
 
@@ -112,12 +113,22 @@ function sortPlants(plants, sort) {
 }
 
 
-//adding pagination
+// PAGINATION
+
+const PLANTS_PER_PAGE = 6;
+
+let currentPage = 1;
 
 
-const PLANTS_PER_PAGE = 6; 
+// RESET PAGINATION
 
-let currentPage = 1 ;
+export function resetPagination() {
+
+    currentPage = 1;
+}
+
+
+// GET PAGINATED PLANTS
 
 function getPaginatedPlants(plants) {
 
@@ -126,25 +137,24 @@ function getPaginatedPlants(plants) {
     const endIndex = startIndex + PLANTS_PER_PAGE;
 
     return plants.slice(startIndex, endIndex);
-
-
 }
 
 
-function displayPagination(totalPlants) {
+// DISPLAY PAGINATION BUTTONS
 
-    const pagination = document.getElementById("paginaation-container");
+function displayPagination(totalPlants, onPageChange) {
 
+    const pagination = document.getElementById("pagination-container");
 
-    if(!pagination) return;
+    if (!pagination) return;
 
-    pagination.replaceChild();
+    pagination.replaceChildren();
 
     const totalPages = Math.ceil(totalPlants / PLANTS_PER_PAGE);
 
-    if(totalPages <= 1) return;
+    if (totalPages <= 1) return;
 
-    for(let page = 1 ; page<= totalPages ; page++) {
+    for (let page = 1; page <= totalPages; page++) {
 
         const button = document.createElement("button");
 
@@ -154,27 +164,20 @@ function displayPagination(totalPlants) {
 
         button.className = "pagination-button";
 
-    if (page === currentPage) {
+        if (page === currentPage) {
             button.classList.add("active");
         }
 
         button.addEventListener("click", () => {
-
-            currentPage = page;
-
-            updatePlantsDisplay(
-                window.currentPlants,
-                window.currentSearch,
-                window.currentCategory,
-                window.currentSort
-            );
-
+            onPageChange(page);
         });
 
         pagination.append(button);
     }
 }
 
+
+// UPDATE PLANTS DISPLAY
 
 export function updatePlantsDisplay(
     plants,
@@ -190,49 +193,100 @@ export function updatePlantsDisplay(
     const noResults = document.getElementById("no-results");
 
     if (!Array.isArray(plants)) {
+
         console.error("Plants must be an array:", plants);
+
         return;
     }
 
     if (!grid) return;
 
-    // Apply search, filter and sorting
+
+    // Apply search
+
     let result = searchPlants(plants, search);
+
+
+    // Apply category filter
 
     result = filterPlants(result, category);
 
+
+    // Apply sorting
+
     result = sortPlants(result, sort);
 
+
+    // Calculate total pages
+
+    const totalPages = Math.ceil(result.length / PLANTS_PER_PAGE);
+
+
+    // Keep current page within valid limits
+
+    if (currentPage > totalPages) {
+
+        currentPage = Math.max(1, totalPages);
+    }
+
+
+    // Get plants for current page
+
+    const paginatedPlants = getPaginatedPlants(result);
+
+
     // Clear previous cards
+
     grid.replaceChildren();
 
-    // Check if inventory is empty
+
+    // Empty inventory
+
     if (plants.length === 0) {
 
         if (emptyInventory) emptyInventory.hidden = false;
 
         if (noResults) noResults.hidden = true;
 
+        displayPagination(0, () => {});
+
         return;
     }
 
-    // Check if no plants match the search or filter
+
+    // No search or filter results
+
     if (result.length === 0) {
 
         if (emptyInventory) emptyInventory.hidden = true;
 
         if (noResults) noResults.hidden = false;
 
+        displayPagination(0, () => {});
+
         return;
     }
+
 
     if (emptyInventory) emptyInventory.hidden = true;
 
     if (noResults) noResults.hidden = true;
 
 
-    // Create a card for every plant
-    result.forEach(plant => {
+    // Display pagination buttons
+
+    displayPagination(result.length, (page) => {
+
+        currentPage = page;
+
+        updatePlantsDisplay(plants, search, category, sort);
+
+    });
+
+
+    // DISPLAY PLANT CARDS
+
+    paginatedPlants.forEach(plant => {
 
         const card = document.createElement("article");
 
@@ -242,6 +296,7 @@ export function updatePlantsDisplay(
 
 
         // Plant image
+
         const image = document.createElement("img");
 
         image.alt = plant.name || "Plante";
@@ -252,48 +307,56 @@ export function updatePlantsDisplay(
 
 
         // Card content
+
         const content = document.createElement("div");
 
         content.className = "plant-card-content";
 
 
         // Plant name
+
         const name = document.createElement("h3");
 
         name.textContent = plant.name || "";
 
 
         // Scientific name
+
         const scientificName = document.createElement("p");
 
         scientificName.textContent = plant.scientificName || "";
 
 
         // Category
+
         const categoryText = document.createElement("p");
 
         categoryText.textContent = `Catégorie : ${plant.category || ""}`;
 
 
         // Exposure
+
         const exposition = document.createElement("p");
 
         exposition.textContent = `Exposition : ${plant.exposition || ""}`;
 
 
         // Quantity
+
         const quantity = document.createElement("p");
 
         quantity.textContent = `Quantité : ${plant.quantity}`;
 
 
         // Price
+
         const price = document.createElement("p");
 
         price.textContent = `Prix : ${plant.price} DH`;
 
 
         // Critical stock alert
+
         if (Number(plant.quantity) <= 5) {
 
             const stockMessage = document.createElement("p");
@@ -307,6 +370,7 @@ export function updatePlantsDisplay(
 
 
         // Edit button
+
         const editButton = document.createElement("button");
 
         editButton.type = "button";
@@ -317,6 +381,7 @@ export function updatePlantsDisplay(
 
 
         // Delete button
+
         const deleteButton = document.createElement("button");
 
         deleteButton.type = "button";
@@ -327,6 +392,7 @@ export function updatePlantsDisplay(
 
 
         // Add elements to card
+
         content.prepend(
             name,
             scientificName,
@@ -346,7 +412,7 @@ export function updatePlantsDisplay(
 }
 
 
-
+// DISPLAY WEATHER
 
 export function displayWeather(weather, cityData) {
 
@@ -383,6 +449,9 @@ export function displayWeather(weather, cityData) {
 
     if (content) content.hidden = false;
 }
+
+
+// GET WEATHER DESCRIPTION
 
 export function getWeatherDescription(code) {
 
@@ -421,6 +490,7 @@ export function getWeatherDescription(code) {
 }
 
 
+// GET PLANT ADVICE
 
 export function getPlantAdvice(weather) {
 
@@ -450,6 +520,7 @@ export function getPlantAdvice(weather) {
 }
 
 
+// SHOW WEATHER LOADING
 
 export function showWeatherLoading() {
 
@@ -468,7 +539,7 @@ export function showWeatherLoading() {
 }
 
 
-
+// DISPLAY WEATHER ERROR
 
 export function displayWeatherError(message) {
 
