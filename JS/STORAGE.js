@@ -16,7 +16,18 @@ export function getSavedPlants() {
         const savePlants = localStorage.getItem(STORAGE_KEY);
         if(!savePlants) {
 
-            return []
+            return [];
         }
+        const plants = JSON.parse(savePlants);
+
+        if(!Array.isArray(plants)) {
+            return [];
+        }
+
+        return plants; 
+    } catch (error) {
+        console.log("Erreur lors de la récupération :", error);
+        return [];
     }
+    
 }

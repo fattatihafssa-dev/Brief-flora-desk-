@@ -1,15 +1,13 @@
+
+
 export function showMessages(text, type = "info") {
 
-    // Create the paragraph
     const message = document.createElement("p");
 
-    // Add the text
     message.textContent = text;
 
-    // Add the default class
     message.className = "text-center text-muted";
 
-    // Choose the message style
     if (type === "error") {
         message.className = "text-center text-red-600";
     }
@@ -22,55 +20,91 @@ export function showMessages(text, type = "info") {
         message.className = "text-center text-yellow-600";
     }
 
-    // Select the container
     const container = document.getElementById("messages-container");
 
-    // Insert the message
-    container.replaceChildren(message);
+    if (container) {
+        container.replaceChildren(message);
+    }
 }
+
 
 
 function searchPlants(plants, search) {
+
+    const searchValue = search.toLowerCase().trim();
+
     return plants.filter(plant => {
-        return plant.name.toLowerCase().includes(search.toLowerCase());
+
+        const name = (plant.name || "").toLowerCase();
+
+        const scientificName = (plant.scientificName || "").toLowerCase();
+
+        return name.includes(searchValue) ||
+               scientificName.includes(searchValue);
     });
 }
 
+
+
 function filterPlants(plants, category) {
+
     if (category === "all") {
         return plants;
     }
 
+    const categories = {
+        indoor: ["indoor", "Plante d'intérieur"],
+        aromatic: ["aromatic", "Aromatique"],
+        fruit: ["fruit", "Arbre fruitier"],
+        succulent: ["succulent", "Succulente"],
+        ornamental: ["ornamental", "Plante ornementale"]
+    };
+
+    const acceptedCategories = categories[category] || [category];
+
     return plants.filter(plant => {
-        return plant.category === category;
+        return acceptedCategories.includes(plant.category);
     });
 }
 
+
+
+
 function sortPlants(plants, sort) {
+
     const copy = [...plants];
 
     switch (sort) {
+
         case "name-asc":
             return copy.sort((a, b) =>
-                a.name.localeCompare(b.name)
+                (a.name || "").localeCompare(b.name || "")
             );
 
         case "name-desc":
             return copy.sort((a, b) =>
-                b.name.localeCompare(a.name)
+                (b.name || "").localeCompare(a.name || "")
             );
 
         case "price-asc":
-            return copy.sort((a, b) => a.price - b.price);
+            return copy.sort((a, b) =>
+                Number(a.price) - Number(b.price)
+            );
 
         case "price-desc":
-            return copy.sort((a, b) => b.price - a.price);
+            return copy.sort((a, b) =>
+                Number(b.price) - Number(a.price)
+            );
 
         case "quantity-asc":
-            return copy.sort((a, b) => a.quantity - b.quantity);
+            return copy.sort((a, b) =>
+                Number(a.quantity) - Number(b.quantity)
+            );
 
         case "quantity-desc":
-            return copy.sort((a, b) => b.quantity - a.quantity);
+            return copy.sort((a, b) =>
+                Number(b.quantity) - Number(a.quantity)
+            );
 
         default:
             return copy;
@@ -85,9 +119,11 @@ export function updatePlantsDisplay(
     category = "all",
     sort = "name-asc"
 ) {
+
     const grid = document.getElementById("plants-container");
 
     const emptyInventory = document.getElementById("empty-inventory");
+
     const noResults = document.getElementById("no-results");
 
     if (!Array.isArray(plants)) {
@@ -97,109 +133,222 @@ export function updatePlantsDisplay(
 
     if (!grid) return;
 
+    // Apply search, filter and sorting
     let result = searchPlants(plants, search);
 
     result = filterPlants(result, category);
 
     result = sortPlants(result, sort);
 
+    // Clear previous cards
     grid.replaceChildren();
 
+    // Check if inventory is empty
     if (plants.length === 0) {
+
         if (emptyInventory) emptyInventory.hidden = false;
+
         if (noResults) noResults.hidden = true;
+
         return;
     }
 
+    // Check if no plants match the search or filter
     if (result.length === 0) {
+
         if (emptyInventory) emptyInventory.hidden = true;
+
         if (noResults) noResults.hidden = false;
+
         return;
     }
 
     if (emptyInventory) emptyInventory.hidden = true;
+
     if (noResults) noResults.hidden = true;
 
+
+    // Create a card for every plant
     result.forEach(plant => {
+
         const card = document.createElement("article");
 
         card.className = "plant-card";
+
         card.dataset.id = plant.id;
 
-        card.innerHTML = `
-            <img src="${plant.image || ""}" alt="${plant.name}">
 
-            <div class="plant-card-content">
-                <h3>${plant.name}</h3>
+        // Plant image
+        const image = document.createElement("img");
 
-                <p>${plant.scientificName || ""}</p>
-                <p>Catégorie : ${plant.category}</p>
-                <p>Exposition : ${plant.exposition}</p>
-                <p>Quantité : ${plant.quantity}</p>
-                <p>Prix : ${plant.price} DH</p>
+        image.alt = plant.name || "Plante";
 
-                ${plant.quantity <= 5
-                    ? '<p class="critical-stock">Stock critique</p>'
-                    : ""
-                }
+        if (plant.image) {
+            image.src = plant.image;
+        }
 
-                <button type="button" data-action="edit">
-                    Modifier
-                </button>
 
-                <button type="button" data-action="delete">
-                    Supprimer
-                </button>
-            </div>
-        `;
+        // Card content
+        const content = document.createElement("div");
+
+        content.className = "plant-card-content";
+
+
+        // Plant name
+        const name = document.createElement("h3");
+
+        name.textContent = plant.name || "";
+
+
+        // Scientific name
+        const scientificName = document.createElement("p");
+
+        scientificName.textContent = plant.scientificName || "";
+
+
+        // Category
+        const categoryText = document.createElement("p");
+
+        categoryText.textContent = `Catégorie : ${plant.category || ""}`;
+
+
+        // Exposure
+        const exposition = document.createElement("p");
+
+        exposition.textContent = `Exposition : ${plant.exposition || ""}`;
+
+
+        // Quantity
+        const quantity = document.createElement("p");
+
+        quantity.textContent = `Quantité : ${plant.quantity}`;
+
+
+        // Price
+        const price = document.createElement("p");
+
+        price.textContent = `Prix : ${plant.price} DH`;
+
+
+        // Critical stock alert
+        if (Number(plant.quantity) <= 5) {
+
+            const stockMessage = document.createElement("p");
+
+            stockMessage.className = "critical-stock";
+
+            stockMessage.textContent = "Stock critique";
+
+            content.append(stockMessage);
+        }
+
+
+        // Edit button
+        const editButton = document.createElement("button");
+
+        editButton.type = "button";
+
+        editButton.dataset.action = "edit";
+
+        editButton.textContent = "Modifier";
+
+
+        // Delete button
+        const deleteButton = document.createElement("button");
+
+        deleteButton.type = "button";
+
+        deleteButton.dataset.action = "delete";
+
+        deleteButton.textContent = "Supprimer";
+
+
+        // Add elements to card
+        content.prepend(
+            name,
+            scientificName,
+            categoryText,
+            exposition,
+            quantity,
+            price
+        );
+
+        content.append(editButton, deleteButton);
+
+        card.append(image, content);
 
         grid.append(card);
+
     });
 }
+
+
 
 
 export function displayWeather(weather, cityData) {
 
     const weatherCity = document.getElementById("weather-city");
+
     const weatherTemperature = document.getElementById("weather-temperature");
+
     const weatherWind = document.getElementById("weather-wind");
+
     const weatherPrecipitation = document.getElementById("weather-precipitation");
 
-    weatherCity.textContent = `${cityData.name}, ${cityData.country}`;
+    const loading = document.getElementById("weather-loading");
 
-    weatherTemperature.textContent = `${weather.temperature_2m} °C`;
+    const content = document.getElementById("weather-content");
 
-    weatherWind.textContent = `${weather.wind_speed_10m} km/h`;
 
-   
+    if (weatherCity) {
+        weatherCity.textContent = `${cityData.name}, ${cityData.country}`;
+    }
 
-    document.getElementById("weather-loading").hidden = true;
+    if (weatherTemperature) {
+        weatherTemperature.textContent = `${weather.temperature_2m} °C`;
+    }
 
-    document.getElementById("weather-content").hidden = false;
+    if (weatherWind) {
+        weatherWind.textContent = `${weather.wind_speed_10m} km/h`;
+    }
+
+    if (weatherPrecipitation) {
+        weatherPrecipitation.textContent = `${weather.precipitation} mm`;
+    }
+
+    if (loading) loading.hidden = true;
+
+    if (content) content.hidden = false;
 }
-
 
 export function getWeatherDescription(code) {
 
     const descriptions = {
+
         0: "Ciel dégagé",
         1: "Principalement dégagé",
         2: "Partiellement nuageux",
         3: "Couvert",
+
         45: "Brouillard",
         48: "Brouillard givrant",
+
         51: "Bruine légère",
         53: "Bruine modérée",
         55: "Bruine dense",
+
         61: "Pluie légère",
         63: "Pluie modérée",
         65: "Pluie forte",
+
         71: "Neige légère",
         73: "Neige modérée",
         75: "Neige forte",
+
         80: "Averses légères",
         81: "Averses modérées",
         82: "Averses violentes",
+
         95: "Orage",
         96: "Orage avec grêle",
         99: "Orage avec forte grêle"
@@ -209,21 +358,28 @@ export function getWeatherDescription(code) {
 }
 
 
+
 export function getPlantAdvice(weather) {
 
     const temperature = weather.temperature_2m;
+
     const precipitation = weather.precipitation;
+
     const wind = weather.wind_speed_10m;
 
+
     if (precipitation > 0) {
+
         return "Pluie détectée : évitez d'arroser inutilement vos plantes.";
     }
 
     if (temperature >= 30) {
+
         return "Température élevée : vérifiez régulièrement l'humidité du sol.";
     }
 
     if (wind >= 30) {
+
         return "Vent fort : protégez les plantes sensibles.";
     }
 
@@ -231,26 +387,43 @@ export function getPlantAdvice(weather) {
 }
 
 
+
 export function showWeatherLoading() {
 
-    document.getElementById("weather-loading").hidden = false;
+    const loading = document.getElementById("weather-loading");
 
-    document.getElementById("weather-error").hidden = true;
+    const error = document.getElementById("weather-error");
 
-    document.getElementById("weather-content").hidden = true;
+    const content = document.getElementById("weather-content");
+
+
+    if (loading) loading.hidden = false;
+
+    if (error) error.hidden = true;
+
+    if (content) content.hidden = true;
 }
+
 
 
 
 export function displayWeatherError(message) {
 
-    document.getElementById("weather-loading").hidden = true;
+    const loading = document.getElementById("weather-loading");
 
-    document.getElementById("weather-content").hidden = true;
+    const content = document.getElementById("weather-content");
 
     const error = document.getElementById("weather-error");
 
-    error.textContent = message;
 
-    error.hidden = false;
+    if (loading) loading.hidden = true;
+
+    if (content) content.hidden = true;
+
+    if (error) {
+
+        error.textContent = message;
+
+        error.hidden = false;
+    }
 }
