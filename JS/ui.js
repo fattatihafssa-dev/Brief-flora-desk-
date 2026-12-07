@@ -112,6 +112,69 @@ function sortPlants(plants, sort) {
 }
 
 
+//adding pagination
+
+
+const PLANTS_PER_PAGE = 6; 
+
+let currentPage = 1 ;
+
+function getPaginatedPlants(plants) {
+
+    const startIndex = (currentPage - 1) * PLANTS_PER_PAGE;
+
+    const endIndex = startIndex + PLANTS_PER_PAGE;
+
+    return plants.slice(startIndex, endIndex);
+
+
+}
+
+
+function displayPagination(totalPlants) {
+
+    const pagination = document.getElementById("paginaation-container");
+
+
+    if(!pagination) return;
+
+    pagination.replaceChild();
+
+    const totalPages = Math.ceil(totalPlants / PLANTS_PER_PAGE);
+
+    if(totalPages <= 1) return;
+
+    for(let page = 1 ; page<= totalPages ; page++) {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+
+        button.textContent = page;
+
+        button.className = "pagination-button";
+
+    if (page === currentPage) {
+            button.classList.add("active");
+        }
+
+        button.addEventListener("click", () => {
+
+            currentPage = page;
+
+            updatePlantsDisplay(
+                window.currentPlants,
+                window.currentSearch,
+                window.currentCategory,
+                window.currentSort
+            );
+
+        });
+
+        pagination.append(button);
+    }
+}
+
 
 export function updatePlantsDisplay(
     plants,
