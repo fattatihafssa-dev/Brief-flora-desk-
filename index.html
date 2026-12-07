@@ -5,68 +5,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FloraDesk - Gestion intelligente de votre pépinière.">
 
-    <meta
-        name="description"
-        content="FloraDesk - Gestion intelligente de votre pépinière."
-    >
-
-    <title >FloraDesk | Gestion de pépinière</title>
+    <title>FloraDesk | Gestion de pépinière</title>
 
     <link rel="stylesheet" href="./css/style.css">
-  
-
 </head>
 
 <body>
 
- 
-
     <header class="header" id="accueil">
-
         <div class="container header-container">
 
             <a href="#accueil" class="logo">
-                <span class="logo-icon ">🌱</span>
+                <span class="logo-icon">🌱</span>
                 <span>FloraDesk</span>
             </a>
 
             <nav class="navigation" aria-label="Navigation principale">
-
-                <a href="#accueil" class="nav-link active">
-                    Accueil
-                </a>
-
-                <a href="#dashboard" class="nav-link">
-                    Tableau de bord
-                </a>
-
-                <a href="#meteo" class="nav-link">
-                    Météo
-                </a>
-
-                <a href="#inventaire" class="nav-link">
-                    Inventaire
-                </a>
-
+                <a href="#accueil" class="nav-link active">Accueil</a>
+                <a href="#dashboard" class="nav-link">Tableau de bord</a>
+                <a href="#meteo" class="nav-link">Météo</a>
+                <a href="#inventaire" class="nav-link">Inventaire</a>
             </nav>
 
         </div>
-
     </header>
 
-
-   
     <main>
 
-     
-
         <section class="hero">
-
             <div id="messages-container"></div>
 
             <div class="container hero-content">
-
                 <div class="hero-text">
 
                     <p class="hero-subtitle">
@@ -83,118 +54,71 @@
                     </p>
 
                     <a href="#inventaire" class="btn btn-primary">
-                        Voir mon inventaire
+                        Voir mon inventaires
                     </a>
 
                 </div>
-
             </div>
-
         </section>
 
-
-  
-
         <section class="dashboard section" id="dashboard">
-
             <div class="container">
 
                 <div class="section-heading">
-
                     <div>
                         <p class="section-subtitle">Vue générale</p>
                         <h2>Tableau de bord</h2>
                     </div>
-
                 </div>
-
 
                 <div class="kpi-grid">
 
                     <article class="kpi-card">
-
                         <span class="kpi-icon">🌿</span>
 
                         <div>
-                            <p class="kpi-label">
-                                Références totales
-                            </p>
-
-                            <h3 id="total-references">
-                                0
-                            </h3>
+                            <p class="kpi-label">Références totales</p>
+                            <h3 id="total-references">0</h3>
                         </div>
-
                     </article>
 
-
-                   
-
                     <article class="kpi-card">
-
                         <span class="kpi-icon">📦</span>
 
                         <div>
-                            <p class="kpi-label">
-                                Quantité totale en stock
-                            </p>
-
-                            <h3 id="total-quantity">
-                                0
-                            </h3>
+                            <p class="kpi-label">Quantité totale en stock</p>
+                            <h3 id="total-quantity">0</h3>
                         </div>
-
                     </article>
 
-
-              
                     <article class="kpi-card">
-
                         <span class="kpi-icon">💰</span>
 
                         <div>
-                            <p class="kpi-label">
-                                Valeur totale du stock
-                            </p>
-
-                            <h3 id="total-value">
-                                0 DH
-                            </h3>
+                            <p class="kpi-label">Valeur totale du stock</p>
+                            <h3 id="total-value">0 DH</h3>
                         </div>
-
                     </article>
 
                 </div>
-
             </div>
-
         </section>
 
-
-
         <section class="weather-section section" id="meteo">
-
             <div class="container">
 
                 <div class="section-heading">
-
                     <div>
                         <p class="section-subtitle">
                             Conditions météorologiques
                         </p>
-
                         <h2>Météo et conseils</h2>
                     </div>
-
                 </div>
-
 
                 <article class="weather-card">
 
-               
-
                     <div class="weather-search">
-
                         <label for="city-input">
                             Choisissez une ville
                         </label>
@@ -218,97 +142,69 @@
                             </button>
 
                         </div>
-
                     </div>
-
-
-                    
 
                     <p
                         id="weather-loading"
                         class="loading-message"
                         role="status"
                         hidden
-                    >
-                    </p>
-
+                    ></p>
 
                     <p
                         id="weather-error"
                         class="error-message"
                         role="alert"
                         hidden
-                    >
-                    </p>
-
-
-                  
+                    ></p>
 
                     <div id="weather-content" class="weather-content">
 
                         <div class="weather-main">
-
                             <span class="weather-icon" aria-hidden="true">
                                 ☀️
                             </span>
 
                             <div>
-                                <h3 id="weather-city">
-                                    Safi
-                                </h3>
+                                <h3 id="weather-city">Safi</h3>
 
                                 <p id="weather-description">
                                     En attente des données météo
                                 </p>
 
                                 <p class="temperature">
-                                    <span id="weather-temperature">--</span> 
+                                    <span id="weather-temperature">--</span>
                                 </p>
                             </div>
-
                         </div>
-
 
                         <div class="weather-details">
 
                             <div class="weather-detail">
-
                                 <span aria-hidden="true">💨</span>
 
                                 <div>
                                     <p>Vitesse du vent</p>
-
                                     <strong>
                                         <span id="weather-wind">--</span>
-                                      
                                     </strong>
                                 </div>
-
                             </div>
 
-
                             <div class="weather-detail">
-
                                 <span aria-hidden="true">💧</span>
 
                                 <div>
                                     <p>Précipitations</p>
-
                                     <strong>
                                         <span id="weather-precipitation">--</span>
-                                      
                                     </strong>
                                 </div>
-
                             </div>
 
                         </div>
 
-
-                   
-
                         <div class="weather-advice">
-
                             <span aria-hidden="true">🌱</span>
 
                             <div>
@@ -318,34 +214,21 @@
                                     Les conseils météo apparaîtront ici.
                                 </p>
                             </div>
-
                         </div>
 
                     </div>
-
                 </article>
-
             </div>
-
         </section>
 
-
-
-
         <section class="inventory-section section" id="inventaire">
-
             <div class="container">
 
                 <div class="section-heading">
-
                     <div>
-                        <p class="section-subtitle">
-                            Gestion des plantes
-                        </p>
-
+                        <p class="section-subtitle">Gestion des plantes</p>
                         <h2>Mon inventaire</h2>
                     </div>
-
 
                     <button
                         type="button"
@@ -354,16 +237,11 @@
                     >
                         + Ajouter une plante
                     </button>
-
                 </div>
 
-
-           
                 <div class="inventory-controls">
 
-
                     <div class="search-control">
-
                         <label for="plant-search">
                             Rechercher une plante
                         </label>
@@ -373,72 +251,34 @@
                             id="plant-search"
                             placeholder="Nom commun ou scientifique..."
                         >
-
                     </div>
-
-
-                
 
                     <div class="filter-control">
-
-                        <label for="category-filter">
-                            Catégorie
-                        </label>
+                        <label for="category-filter">Catégorie</label>
 
                         <select id="category-filter">
-
-                          <option value="Plante d'intérieur">Plantes d'intérieur</option>
-                          <option value="Aromatique">Plantes aromatiques</option>
-                          <option value="Arbre fruitier">Arbres fruitiers</option>
-                          <option value="Succulente">Plantes succulentes</option>
-
-                          <option value="Plante ornementale">Plantes ornementales</option>
+                            <option value="all">Toutes les catégories</option>
+                            <option value="indoor">Plantes d'intérieur</option>
+                            <option value="aromatic">Plantes aromatiques</option>
+                            <option value="fruit">Arbres fruitiers</option>
+                            <option value="succulent">Plantes succulentes</option>
                         </select>
-
                     </div>
 
-
-                
-
                     <div class="sort-control">
-
-                        <label for="sort-plants">
-                            Trier par
-                        </label>
+                        <label for="sort-plants">Trier par</label>
 
                         <select id="sort-plants">
-
-                            <option value="name-asc">
-                                Nom : A à Z
-                            </option>
-
-                            <option value="name-desc">
-                                Nom : Z à A
-                            </option>
-
-                            <option value="price-asc">
-                                Prix : croissant
-                            </option>
-
-                            <option value="price-desc">
-                                Prix : décroissant
-                            </option>
-
-                            <option value="quantity-asc">
-                                Stock : croissant
-                            </option>
-
-                            <option value="quantity-desc">
-                                Stock : décroissant
-                            </option>
-
+                            <option value="name-asc">Nom : A à Z</option>
+                            <option value="name-desc">Nom : Z à A</option>
+                            <option value="price-asc">Prix : croissant</option>
+                            <option value="price-desc">Prix : décroissant</option>
+                            <option value="quantity-asc">Stock : croissant</option>
+                            <option value="quantity-desc">Stock : décroissant</option>
                         </select>
-
                     </div>
 
                 </div>
-
-
 
                 <p
                     id="inventory-message"
@@ -446,89 +286,61 @@
                     role="status"
                     aria-live="polite"
                     hidden
-                >
-                </p>
-
-
+                ></p>
 
                 <p
                     id="inventory-loading"
                     class="loading-message"
                     role="status"
                     hidden
-                >
-                   
-                </p>
-
+                ></p>
 
                 <p
                     id="inventory-error"
                     class="error-message"
                     role="alert"
                     hidden
-                >
-                </p>
+                ></p>
 
-
-              
                 <div
                     id="plants-container"
                     class="plants-grid"
                     aria-label="Liste des plantes"
-                >
-                </div>
-
-
-              
+                ></div>
 
                 <div
                     id="empty-inventory"
                     class="empty-state"
                     hidden
                 >
-
                     <span aria-hidden="true">🪴</span>
-
                     <h3>Votre inventaire est vide</h3>
 
                     <p>
                         Ajoutez votre première plante pour commencer.
                     </p>
-
                 </div>
-
-
-              
 
                 <div
                     id="no-results"
                     class="empty-state"
                     hidden
                 >
-
                     <span aria-hidden="true">🔍</span>
-
                     <h3>Aucune plante trouvée</h3>
 
                     <p>
                         Essayez de modifier votre recherche ou vos filtres.
                     </p>
-
                 </div>
 
             </div>
-
         </section>
 
-
-       
-
         <section class="plant-form-section section" id="plant-form-section">
-
             <div class="container">
 
                 <div class="section-heading">
-
                     <div>
                         <p class="section-subtitle">
                             Gestion de l'inventaire
@@ -536,15 +348,9 @@
 
                         <h2>Ajouter ou modifier une plante</h2>
                     </div>
-
                 </div>
 
-
-            <form id="plant-form" novalidate>
-
-            </form>
-
-                   
+                <form id="plant-form" novalidate>
 
                     <input
                         type="hidden"
@@ -552,14 +358,8 @@
                         name="id"
                     >
 
-
-                   
-
                     <div class="form-group">
-
-                        <label for="plant-name">
-                            Nom commun *
-                        </label>
+                        <label for="plant-name">Nom commun *</label>
 
                         <input
                             type="text"
@@ -575,14 +375,9 @@
                         <small>
                             Entrez un nom valide de 2 à 50 caractères.
                         </small>
-
                     </div>
 
-
-                  
-
                     <div class="form-group">
-
                         <label for="scientific-name">
                             Nom scientifique
                         </label>
@@ -594,85 +389,40 @@
                             placeholder="Ex : Monstera deliciosa"
                             maxlength="80"
                         >
-
                     </div>
 
-
-                  
                     <div class="form-group">
-
-                        <label for="plant-category">
-                            Catégorie *
-                        </label>
+                        <label for="plant-category">Catégorie *</label>
 
                         <select
                             id="plant-category"
                             name="category"
                             required
                         >
-
-                            <option value="">
-                                Choisir une catégorie
-                            </option>
-
-                            <option value="indoor">
-                                Plante d'intérieur
-                            </option>
-
-                            <option value="aromatic">
-                                Plante aromatique
-                            </option>
-
-                            <option value="fruit">
-                                Arbre fruitier
-                            </option>
-
-                            <option value="succulent">
-                                Plante succulente
-                            </option>
-
+                            <option value="">Choisir une catégorie</option>
+                            <option value="indoor">Plante d'intérieur</option>
+                            <option value="aromatic">Plante aromatique</option>
+                            <option value="fruit">Arbre fruitier</option>
+                            <option value="succulent">Plante succulente</option>
                         </select>
-
                     </div>
 
-
                     <div class="form-group">
-
-                        <label for="plant-exposure">
-                            Exposition *
-                        </label>
+                        <label for="plant-exposure">Exposition *</label>
 
                         <select
                             id="plant-exposure"
-                            name="exposure"
+                            name="exposition"
                             required
                         >
-
-                            <option value="">
-                                Choisir une exposition
-                            </option>
-
-                            <option value="sun">
-                                Plein soleil
-                            </option>
-
-                            <option value="partial">
-                                Mi-ombre
-                            </option>
-
-                            <option value="shade">
-                                Ombre
-                            </option>
-
+                            <option value="">Choisir une exposition</option>
+                            <option value="sun">Plein soleil</option>
+                            <option value="partial">Mi-ombre</option>
+                            <option value="shade">Ombre</option>
                         </select>
-
                     </div>
 
-
-                 
-
                     <div class="form-group">
-
                         <label for="plant-quantity">
                             Quantité en stock *
                         </label>
@@ -686,17 +436,10 @@
                             step="1"
                             required
                         >
-
                     </div>
 
-
-                
-
                     <div class="form-group">
-
-                        <label for="plant-price">
-                            Prix unitaire (DH) *
-                        </label>
+                        <label for="plant-price">Prix unitaire (DH) *</label>
 
                         <input
                             type="number"
@@ -707,14 +450,9 @@
                             step="0.01"
                             required
                         >
-
                     </div>
 
-
-                    
-
                     <div class="form-group">
-
                         <label for="plant-image">
                             URL de l'image (facultatif)
                         </label>
@@ -725,14 +463,13 @@
                             name="image"
                             placeholder="https://exemple.com/image.jpg"
                         >
-
                     </div>
 
-
-               
-
-                    <p id="form-errors" role="alert" aria-live="polite"></p>
-
+                    <p
+                        id="form-errors"
+                        role="alert"
+                        aria-live="polite"
+                    ></p>
 
                     <div class="form-actions">
 
@@ -757,16 +494,11 @@
                 </form>
 
             </div>
-
         </section>
 
     </main>
 
-
-  
-
     <footer class="footer">
-
         <div class="container footer-content">
 
             <a href="#accueil" class="logo footer-logo">
@@ -783,11 +515,9 @@
             </p>
 
         </div>
-
     </footer>
 
     <script type="module" src="./js/main.js"></script>
 
 </body>
-
 </html>

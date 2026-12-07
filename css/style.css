@@ -725,4 +725,11 @@ button:disabled {
     .form-actions .btn {
         width: 100%;
     }
+
+    .delete-message {
+    color: red;
+    text-align: center;
+    padding: 15px;
+    font-weight: bold;
+    }
 }
