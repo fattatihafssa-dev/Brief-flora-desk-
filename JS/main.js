@@ -17,6 +17,8 @@ import {
     getWeather
 } from "./weather.js";
 
+import  {savePlants} from "./STORAGE.js"
+
 
 let plants = [];
 
@@ -240,20 +242,17 @@ if (sortSelect) {
 
 
 async function loadPlants() {
-
     try {
+        const loadedPlants = await getPlants();
 
-        plants = await getPlants();
+        plants.splice(0, plants.length, ...loadedPlants);
 
         refreshPlants();
 
     } catch (error) {
-
-        console.error("Unable to load plants:", error);
-
+        console.error(error);
     }
 }
-
 
 loadPlants();
 

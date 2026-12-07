@@ -91,27 +91,33 @@ export function fillForm(plants, refreshPlants) {
             price: Number(data.price)
         };
 
-        if (plantId.value) {
-            const index = plants.findIndex(
-                plant => String(plant.id) === plantId.value
-            );
+        let updatedPlants;
 
-            if (index !== -1) {
-                plants[index] = {
-                    ...plants[index],
-                    ...plantData
-                };
-            }
+        if (plantId.value) {
+            updatedPlants = plants.map(plant => {
+                if (String(plant.id) === plantId.value) {
+                    return {
+                        ...plant,
+                        ...plantData
+                    };
+                }
+
+                return plant;
+            });
+
         } else {
             const newPlant = {
                 id: Date.now(),
                 ...plantData
             };
 
-            plants.push(newPlant);
+            updatedPlants = [...plants, newPlant];
         }
 
+        plants.splice(0, plants.length, ...updatedPlants);
+
         refreshPlants();
+
         plantForm.reset();
         plantId.value = "";
     });
